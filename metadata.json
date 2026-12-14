@@ -1,0 +1,6 @@
+{
+  "name": "SF Strike Bowl Pattaya",
+  "description": "ระบบบันทึกคะแนน จัดอันดับ และสรุปผลรางวัลโบว์ลิ่ง SF Strike Bowl Pattaya พร้อมโหมดฉายจอทีวี (TV Presentation) และโหมดสำหรับผู้ชม",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

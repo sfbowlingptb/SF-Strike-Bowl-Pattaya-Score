@@ -1,0 +1,701 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Kanit', sans-serif;
+    background-color: #070d1e;
+    color: #f8fafc;
+  }
+}
+
+/* SF Strike Bowl Brand Faceted Sapphire Background Utility */
+.sf-faceted-card {
+  background: linear-gradient(135deg, rgba(12, 23, 51, 0.95) 0%, rgba(9, 17, 38, 0.95) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(7, 13, 30, 0.8), 0 0 20px -5px rgba(0, 168, 232, 0.1);
+}
+
+.sf-faceted-header {
+  background: linear-gradient(180deg, #09132e 0%, #070d1e 100%);
+  border-bottom: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.sf-electric-glow {
+  box-shadow: 0 0 20px rgba(0, 168, 232, 0.25);
+}
+
+.sf-gold-glow {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+}
+
+.trophy-glow-gold {
+  filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.45));
+}
+
+.trophy-glow-cyan {
+  filter: drop-shadow(0 0 16px rgba(0, 168, 232, 0.55));
+}
+
+.trophy-glow-pink {
+  filter: drop-shadow(0 0 16px rgba(244, 114, 182, 0.45));
+}
+
+.trophy-glow-purple {
+  filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.45));
+}
+
+.trophy-glow-emerald {
+  filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.45));
+}
+
+/* --- Light Mode System (Active when body.light-theme or .light-theme is present; Dark Mode is Default) --- */
+body.light-theme,
+.light-theme {
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #ffffff;
+  --color-slate-850: #f1f5f9;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #475569;
+  --color-slate-500: #475569;
+  --color-slate-400: #334155;
+  --color-slate-300: #1e293b;
+  --color-slate-200: #0f172a;
+  --color-slate-100: #020617;
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+body.light-theme #root > div,
+.light-theme #root > div {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+/* SF Strike Bowl Brand Faceted Cards in Light Mode: clean solid white, sharp slate borders, subtle sapphire lift */
+body.light-theme .sf-faceted-card,
+.light-theme .sf-faceted-card,
+body.light-theme [class*="bg-[#0b1633]"],
+.light-theme [class*="bg-[#0b1633]"] {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme .sf-faceted-header,
+.light-theme .sf-faceted-header {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme header,
+.light-theme header {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Modals & Dialogs backdrop */
+body.light-theme .fixed.inset-0.bg-slate-950\/85,
+body.light-theme .fixed.inset-0.bg-slate-950\/80,
+body.light-theme .fixed.inset-0[class*="bg-[#070d1e]"],
+.light-theme .fixed.inset-0.bg-slate-950\/85,
+.light-theme .fixed.inset-0.bg-slate-950\/80,
+.light-theme .fixed.inset-0[class*="bg-[#070d1e]"] {
+  background-color: rgba(15, 23, 42, 0.6) !important;
+}
+
+/* Base Page Wrapper */
+body.light-theme [class*="bg-[#070d1e]"]:not(.fixed),
+.light-theme [class*="bg-[#070d1e]"]:not(.fixed) {
+  background-color: #f1f5f9 !important;
+}
+
+/* Inner containers & secondary surfaces in Light Mode */
+body.light-theme [class*="bg-[#070e24]"],
+.light-theme [class*="bg-[#070e24]"] {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.light-theme [class*="bg-[#0c1630]"],
+.light-theme [class*="bg-[#0c1630]"] {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+body.light-theme [class*="hover:bg-[#122247]"]:hover,
+.light-theme [class*="hover:bg-[#122247]"]:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+/* Top Gradients on cards and banners */
+body.light-theme [class*="from-[#091432]"],
+.light-theme [class*="from-[#091432]"],
+body.light-theme .bg-gradient-to-r.from-slate-900,
+.light-theme .bg-gradient-to-r.from-slate-900 {
+  background-image: linear-gradient(to right, #ffffff, #f8fafc, #ffffff) !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Blue border utilities mapped to crisp slate in Light Mode */
+body.light-theme [class*="border-blue-900"],
+.light-theme [class*="border-blue-900"],
+body.light-theme [class*="border-blue-950"],
+.light-theme [class*="border-blue-950"] {
+  border-color: #cbd5e1 !important;
+}
+
+/* Card & Container Backgrounds in Light Mode */
+body.light-theme .bg-slate-900,
+body.light-theme .bg-slate-900\/95,
+body.light-theme .bg-slate-900\/90,
+body.light-theme .bg-slate-900\/80,
+body.light-theme .bg-slate-900\/70,
+.light-theme .bg-slate-900,
+.light-theme .bg-slate-900\/95,
+.light-theme .bg-slate-900\/90,
+.light-theme .bg-slate-900\/80,
+.light-theme .bg-slate-900\/70 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.light-theme .bg-slate-950,
+body.light-theme .bg-slate-950\/80,
+body.light-theme .bg-slate-950\/70,
+body.light-theme .bg-slate-950\/60,
+body.light-theme .bg-slate-950\/40,
+.light-theme .bg-slate-950,
+.light-theme .bg-slate-950\/80,
+.light-theme .bg-slate-950\/70,
+.light-theme .bg-slate-950\/60,
+.light-theme .bg-slate-950\/40 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Header & Banner Text Gradients: replace white text with bold dark gradient */
+body.light-theme .bg-clip-text.bg-gradient-to-r.from-white,
+.light-theme .bg-clip-text.bg-gradient-to-r.from-white {
+  background-image: linear-gradient(to right, #0f172a, #1d4ed8, #b45309) !important;
+}
+
+body.light-theme .bg-clip-text.bg-gradient-to-r.from-indigo-300,
+.light-theme .bg-clip-text.bg-gradient-to-r.from-indigo-300 {
+  background-image: linear-gradient(to right, #1d4ed8, #0284c7, #b45309) !important;
+}
+
+/* --- High-Contrast Text Rules in Light Mode --- */
+/* Slate text colors adjusted to dark slate */
+body.light-theme .text-slate-100,
+.light-theme .text-slate-100 {
+  color: #0f172a !important;
+}
+
+body.light-theme .text-slate-200,
+.light-theme .text-slate-200 {
+  color: #1e293b !important;
+}
+
+body.light-theme .text-slate-300,
+.light-theme .text-slate-300 {
+  color: #334155 !important;
+}
+
+body.light-theme .text-slate-400,
+.light-theme .text-slate-400 {
+  color: #475569 !important;
+}
+
+body.light-theme .text-slate-500,
+.light-theme .text-slate-500 {
+  color: #475569 !important;
+}
+
+/* General text-white turns into bold dark slate (except on solid colored buttons & badges) */
+body.light-theme .text-white:not(
+  button[class*="bg-indigo-"] *,
+  button[class*="bg-indigo-"],
+  button[class*="from-indigo-"] *,
+  button[class*="from-indigo-"],
+  button[class*="bg-emerald-"] *,
+  button[class*="bg-emerald-"],
+  button[class*="bg-blue-"] *,
+  button[class*="bg-blue-"],
+  button[class*="from-blue-"] *,
+  button[class*="from-blue-"],
+  button[class*="bg-rose-"] *,
+  button[class*="bg-rose-"],
+  button[class*="bg-amber-"] *,
+  button[class*="bg-amber-"],
+  button[class*="from-amber-"] *,
+  button[class*="from-amber-"],
+  button[class*="bg-cyan-"] *,
+  button[class*="bg-cyan-"],
+  button[class*="from-cyan-"] *,
+  button[class*="from-cyan-"],
+  [class*="from-cyan-"] *,
+  [class*="from-cyan-"],
+  [class*="from-blue-"] *,
+  [class*="from-blue-"],
+  .bg-indigo-600 *,
+  .bg-indigo-600,
+  .bg-indigo-700 *,
+  .bg-indigo-700,
+  .bg-amber-500,
+  .bg-amber-600 *,
+  .bg-amber-600,
+  .bg-cyan-500 *,
+  .bg-cyan-500,
+  .bg-cyan-600 *,
+  .bg-cyan-600,
+  .bg-blue-600 *,
+  .bg-blue-600,
+  .bg-emerald-600 *,
+  .bg-emerald-600,
+  .badge-solid
+),
+.light-theme .text-white:not(
+  button[class*="bg-indigo-"] *,
+  button[class*="bg-indigo-"],
+  button[class*="from-indigo-"] *,
+  button[class*="from-indigo-"],
+  button[class*="bg-emerald-"] *,
+  button[class*="bg-emerald-"],
+  button[class*="bg-blue-"] *,
+  button[class*="bg-blue-"],
+  button[class*="from-blue-"] *,
+  button[class*="from-blue-"],
+  button[class*="bg-rose-"] *,
+  button[class*="bg-rose-"],
+  button[class*="bg-amber-"] *,
+  button[class*="bg-amber-"],
+  button[class*="from-amber-"] *,
+  button[class*="from-amber-"],
+  button[class*="bg-cyan-"] *,
+  button[class*="bg-cyan-"],
+  button[class*="from-cyan-"] *,
+  button[class*="from-cyan-"],
+  [class*="from-cyan-"] *,
+  [class*="from-cyan-"],
+  [class*="from-blue-"] *,
+  [class*="from-blue-"],
+  .bg-indigo-600 *,
+  .bg-indigo-600,
+  .bg-indigo-700 *,
+  .bg-indigo-700,
+  .bg-amber-500,
+  .bg-amber-600 *,
+  .bg-amber-600,
+  .bg-cyan-500 *,
+  .bg-cyan-500,
+  .bg-cyan-600 *,
+  .bg-cyan-600,
+  .bg-blue-600 *,
+  .bg-blue-600,
+  .bg-emerald-600 *,
+  .bg-emerald-600,
+  .badge-solid
+) {
+  color: #0f172a !important;
+}
+
+/* Colored accent texts in Light Mode: darkened for high readability */
+body.light-theme .text-amber-200,
+body.light-theme .text-amber-300,
+body.light-theme .text-amber-400,
+body.light-theme .text-yellow-300,
+body.light-theme .text-yellow-400,
+.light-theme .text-amber-200,
+.light-theme .text-amber-300,
+.light-theme .text-amber-400,
+.light-theme .text-yellow-300,
+.light-theme .text-yellow-400 {
+  color: #b45309 !important; /* Rich dark amber */
+}
+
+body.light-theme .text-cyan-200,
+body.light-theme .text-cyan-300,
+body.light-theme .text-cyan-400,
+.light-theme .text-cyan-200,
+.light-theme .text-cyan-300,
+.light-theme .text-cyan-400 {
+  color: #0e7490 !important; /* Deep cyan */
+}
+
+body.light-theme .text-indigo-200,
+body.light-theme .text-indigo-300,
+body.light-theme .text-indigo-400,
+.light-theme .text-indigo-200,
+.light-theme .text-indigo-300,
+.light-theme .text-indigo-400 {
+  color: #4338ca !important; /* Deep indigo */
+}
+
+body.light-theme .text-blue-200,
+body.light-theme .text-blue-300,
+body.light-theme .text-blue-400,
+.light-theme .text-blue-200,
+.light-theme .text-blue-300,
+.light-theme .text-blue-400 {
+  color: #1d4ed8 !important; /* Deep blue */
+}
+
+body.light-theme .text-emerald-200,
+body.light-theme .text-emerald-300,
+body.light-theme .text-emerald-400,
+.light-theme .text-emerald-200,
+.light-theme .text-emerald-300,
+.light-theme .text-emerald-400 {
+  color: #047857 !important; /* Deep emerald */
+}
+
+body.light-theme .text-purple-200,
+body.light-theme .text-purple-300,
+body.light-theme .text-purple-400,
+.light-theme .text-purple-200,
+.light-theme .text-purple-300,
+.light-theme .text-purple-400 {
+  color: #6b21a8 !important; /* Deep purple */
+}
+
+body.light-theme .text-pink-200,
+body.light-theme .text-pink-300,
+body.light-theme .text-pink-400,
+.light-theme .text-pink-200,
+.light-theme .text-pink-300,
+.light-theme .text-pink-400 {
+  color: #be185d !important; /* Deep pink */
+}
+
+body.light-theme .text-rose-200,
+body.light-theme .text-rose-300,
+body.light-theme .text-rose-400,
+.light-theme .text-rose-200,
+.light-theme .text-rose-300,
+.light-theme .text-rose-400 {
+  color: #e11d48 !important; /* Deep vibrant rose */
+}
+
+/* Bowling Pin Pyramid Nodes - Crystal Clear contrast in Light & Dark Mode */
+.pin-node-standing {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-weight: 900 !important;
+}
+
+body.light-theme .pin-node-standing,
+.light-theme .pin-node-standing {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e11d48 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 2px rgba(225, 29, 72, 0.25) !important;
+}
+
+body.light-theme .pin-node-fallen,
+.light-theme .pin-node-fallen {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+  border-color: #cbd5e1 !important;
+  opacity: 0.55 !important;
+}
+
+/* Soft pastel badge backgrounds with crisp borders in Light Mode */
+body.light-theme [class*="bg-amber-950"],
+body.light-theme [class*="bg-amber-500/"],
+.light-theme [class*="bg-amber-950"],
+.light-theme [class*="bg-amber-500/"] {
+  background-color: #fef3c7 !important;
+  border-color: #fcd34d !important;
+}
+
+body.light-theme [class*="bg-indigo-950"],
+body.light-theme [class*="bg-indigo-500/"],
+.light-theme [class*="bg-indigo-950"],
+.light-theme [class*="bg-indigo-500/"] {
+  background-color: #e0e7ff !important;
+  border-color: #c7d2fe !important;
+}
+
+body.light-theme [class*="bg-cyan-950"],
+body.light-theme [class*="bg-cyan-500/"],
+.light-theme [class*="bg-cyan-950"],
+.light-theme [class*="bg-cyan-500/"] {
+  background-color: #cffafe !important;
+  border-color: #a5f3fc !important;
+}
+
+body.light-theme [class*="bg-emerald-950"],
+body.light-theme [class*="bg-emerald-500/"],
+.light-theme [class*="bg-emerald-950"],
+.light-theme [class*="bg-emerald-500/"] {
+  background-color: #d1fae5 !important;
+  border-color: #a7f3d0 !important;
+}
+
+body.light-theme [class*="bg-purple-950"],
+body.light-theme [class*="bg-purple-500/"],
+.light-theme [class*="bg-purple-950"],
+.light-theme [class*="bg-purple-500/"] {
+  background-color: #f3e8ff !important;
+  border-color: #e9d5ff !important;
+}
+
+body.light-theme [class*="bg-pink-950"],
+body.light-theme [class*="bg-pink-500/"],
+.light-theme [class*="bg-pink-950"],
+.light-theme [class*="bg-pink-500/"] {
+  background-color: #fce7f3 !important;
+  border-color: #fbcfe8 !important;
+}
+
+body.light-theme [class*="bg-blue-950"],
+body.light-theme [class*="bg-blue-500/"],
+.light-theme [class*="bg-blue-950"],
+.light-theme [class*="bg-blue-500/"] {
+  background-color: #dbeafe !important;
+  border-color: #bfdbfe !important;
+}
+
+/* Form inputs & selects in Light Mode */
+body.light-theme input:not([type="checkbox"]):not([type="radio"]),
+body.light-theme select,
+.light-theme input:not([type="checkbox"]):not([type="radio"]),
+.light-theme select {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.light-theme input::placeholder,
+.light-theme input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Table styles in Light Mode */
+body.light-theme thead tr,
+.light-theme thead tr,
+body.light-theme tr[class*="bg-[#070e24]"],
+.light-theme tr[class*="bg-[#070e24]"] {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.light-theme th,
+.light-theme th {
+  color: #334155 !important;
+}
+
+body.light-theme tbody tr:hover,
+.light-theme tbody tr:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Inactive round buttons & filter chips in Light Mode */
+body.light-theme button[class*="bg-[#070e24]"],
+.light-theme button[class*="bg-[#070e24]"],
+body.light-theme .inline-flex[class*="bg-[#070e24]"],
+.light-theme .inline-flex[class*="bg-[#070e24]"] {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+}
+
+body.light-theme button[class*="bg-[#070e24]"]:hover,
+.light-theme button[class*="bg-[#070e24]"]:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+body.light-theme .divide-slate-800\/60 > * + *,
+body.light-theme .divide-slate-800\/50 > * + *,
+.light-theme .divide-slate-800\/60 > * + *,
+.light-theme .divide-slate-800\/50 > * + * {
+  border-color: #e2e8f0 !important;
+}
+
+/* "เพิ่มผู้เล่น" (Add Player) Button on Team Cards in Light Mode: Dark crisp border & dark bold text */
+body.light-theme .btn-add-player-team,
+.light-theme .btn-add-player-team,
+body.light-theme div#root > div > main > div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3),
+.light-theme div#root > div > main > div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3) {
+  background-color: #eff6ff !important;
+  border: 1.5px solid #1d4ed8 !important; /* เข้มขึ้น: ขอบสีน้ำเงินเข้ม Royal Blue */
+  color: #1e3a8a !important; /* เข้มขึ้น: ตัวหนังสือสีน้ำเงินเข้ม Navy Blue */
+  font-weight: 700 !important;
+  box-shadow: 0 1px 2px 0 rgba(29, 78, 216, 0.12) !important;
+}
+
+body.light-theme .btn-add-player-team:hover,
+.light-theme .btn-add-player-team:hover,
+body.light-theme div#root > div > main > div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3):hover,
+.light-theme div#root > div > main > div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3):hover {
+  background-color: #dbeafe !important;
+  border-color: #1e40af !important;
+  color: #172554 !important;
+}
+
+body.light-theme .btn-add-player-team svg,
+.light-theme .btn-add-player-team svg,
+body.light-theme div#root > div > main > div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3) svg,
+.light-theme div#root > div > main > div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2) > button:nth-of-type(3) svg {
+  color: #1d4ed8 !important;
+  stroke-width: 2.5px !important;
+}
+
+div#root > div > main > div > div:nth-of-type(4) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1) {
+  color: #ffffff !important;
+}
+
+/* Subtle shadows */
+body.light-theme .shadow-2xl,
+body.light-theme .shadow-xl,
+.light-theme .shadow-2xl,
+.light-theme .shadow-xl {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Bowling Score Sheet Grid in Light Mode */
+body.light-theme .grid-cols-11,
+.light-theme .grid-cols-11 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.light-theme .grid-cols-11 > div,
+.light-theme .grid-cols-11 > div {
+  border-color: #e2e8f0 !important;
+}
+
+@media print {
+  /* Hide interactive web UI controls */
+  .no-print,
+  button,
+  input,
+  select {
+    display: none !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-family: 'Kanit', sans-serif !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* --- MODE 1: Printing Individual / All Team Score Sheets --- */
+  body.print-team-sheets-active #root {
+    display: none !important;
+  }
+
+  body.print-team-sheets-active #team-scores-print-container,
+  body.print-team-sheets-active .print-team-sheets-container {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .team-sheet-page {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    box-sizing: border-box !important;
+    padding: 10mm 12mm !important;
+    min-height: 100vh !important;
+  }
+
+  .team-sheet-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* --- MODE 2: Normal Page Printing (e.g. All Players Score Summary / Leaderboard Table) --- */
+  body:not(.print-team-sheets-active) #root,
+  body:not(.print-team-sheets-active) #root > div,
+  body:not(.print-team-sheets-active) main {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  body:not(.print-team-sheets-active) .print-summary-table-container {
+    overflow: visible !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  body:not(.print-team-sheets-active) table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-inside: auto !important;
+    font-size: 11px !important;
+  }
+
+  body:not(.print-team-sheets-active) tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  body:not(.print-team-sheets-active) th,
+  body:not(.print-team-sheets-active) td {
+    color: #000000 !important;
+    border: 1px solid #475569 !important;
+    background: transparent !important;
+    padding: 4px 6px !important;
+  }
+
+  body:not(.print-team-sheets-active) thead tr {
+    background-color: #f1f5f9 !important;
+    color: #000000 !important;
+  }
+
+  body:not(.print-team-sheets-active) thead th {
+    color: #000000 !important;
+    font-weight: 900 !important;
+  }
+
+  body:not(.print-team-sheets-active) td span,
+  body:not(.print-team-sheets-active) td div,
+  body:not(.print-team-sheets-active) td strong {
+    color: #000000 !important;
+  }
+
+  .print\:block {
+    display: block !important;
+  }
+
+  @page {
+    size: auto;
+    margin: 8mm;
+  }
+}
+
+@media screen {
+  .print-only,
+  #team-scores-print-container,
+  .print-team-sheets-container {
+    display: none !important;
+  }
+}
+
